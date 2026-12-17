@@ -1,6 +1,8 @@
 """Student entry point. Run --smoke without an API key."""
 
 import argparse
+import json
+from pathlib import Path
 from environment import MODEL, tasks, reset, user, tools, execute
 from dataset import samples
 from check import evaluate
@@ -45,15 +47,42 @@ def smoke():
     print("Ready")
 
 
+def run(validate=False):
+    questions = list(samples())
+    scenarios = list(tasks())
+    if validate:
+        questions = questions[:5]
+        scenarios = scenarios[:1]
+
+    results = {"model": MODEL, "single": [], "multi": []}
+    for q in questions:
+        calls = single_turn(q)
+        passed = evaluate(q, calls)
+        print(q["id"], passed)
+        results["single"].append({"id": q["id"], "calls": calls, "passed": passed})
+
+    for q in scenarios:
+        for mode in ("base", "guided"):
+            trace = multi_turn(q, mode)
+            env, strict, reason = grade(q, trace)
+            print(q["id"], mode, env, strict, reason)
+            results["multi"].append({
+                "id": q["id"], "variant": mode, "environment": env,
+                "strict": strict, "reason": reason, "trace": trace,
+            })
+
+    path = Path("validation.json" if validate else "evaluation.json")
+    path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("Saved", path)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--smoke", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--smoke", action="store_true", help="Check setup offline")
+    mode.add_argument("--validate", action="store_true", help="Run the student subset")
     args = p.parse_args()
     if args.smoke:
         smoke()
     else:
-        for q in samples():
-            print(q["id"], evaluate(q, single_turn(q)))
-        for q in tasks():
-            for mode in ("base", "guided"):
-                print(q["id"], mode, grade(q, multi_turn(q, mode)))
+        run(args.validate)
