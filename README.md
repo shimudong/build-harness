@@ -1,0 +1,29 @@
+# Build an LLM Agent Harness
+
+**48-hour assessment.** Build a Python agent that uses OpenRouter tools to complete [BFCL v4](https://gorilla.cs.berkeley.edu/leaderboard) tasks in a simulated filesystem. Test whether one change improves accuracy or reduces API requests.
+
+## Quick start
+
+```sh
+uv venv --python 3.12
+uv pip install --no-deps -r requirements.txt
+.venv/bin/python starter.py --smoke
+```
+
+The offline test should print `Ready`. Implement `single_turn()` and `multi_turn()` in [starter.py](starter.py), then run `.venv/bin/python starter.py`. Read your key from `OPENROUTER_API_KEY`. Never commit keys or request headers.
+
+## Tasks
+
+1. **Single turn** — Parse every tool call for 15 questions. Return a list such as `[{"weather":{"city":"Paris"}}]`, `[]` for no call, or `None` for invalid output.
+2. **Multi-turn** — Run 10 tasks. Keep the conversation and filesystem state across turns. Use [environment.py](environment.py) to execute calls and return each result with its matching `tool_call_id`. Record one step per response with `turn`, `calls`, `outputs`, and `text`.
+3. **Experiment** — Run the same tasks twice. Use the baseline prompt below for `base`. Change one factor for `guided` and explain your hypothesis.
+
+> Use the available tools to carry out each user request in the simulated filesystem. Ask for clarification if needed. Answer briefly (one short sentence) after each turn.
+
+Use `environment.MODEL`, native tool calling, temperature 0, and reasoning disabled. Allow **15 model responses per multi-turn task per variant**, including final replies. Keep future turns and reference answers hidden from the model.
+
+## Targets and submission
+
+Aim for **12/15 single-turn**, **5/10 environment passes**, and **3/10 strict passes**. Strict passes also require a final reply each turn and no calls when the task requires clarification. Try to gain one strict pass or cut requests by 10% without losing passes.
+
+Submit code, run instructions, raw responses, both sets of traces, per-task scores, and a one-page analysis. Include failures and explain one example. A well-supported negative result earns credit.
