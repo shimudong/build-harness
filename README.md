@@ -12,6 +12,16 @@ uv pip install --no-deps -r requirements.txt
 
 The offline test should print `Ready`. Implement `single_turn()` and `multi_turn()` in [starter.py](starter.py), then run `.venv/bin/python starter.py`. Read your key from `OPENROUTER_API_KEY`. Never commit keys or request headers.
 
+## Model and API budget
+
+Use the same [OpenRouter](https://openrouter.ai/) settings for both variants:
+
+- Model: `nvidia/nemotron-3-ultra-550b-a55b:free` (`environment.MODEL`)
+- Temperature: `0` · Reasoning: disabled · Tool calling: native
+- Limit: 15 model responses per multi-turn task per variant, including final replies
+
+Plan for **about 250 API requests** for all 15 single-turn questions and both multi-turn runs. The maximum is 315 before retries. Allow extra requests for debugging.
+
 ## Tasks
 
 1. **Single turn** — Parse every tool call for 15 questions. Return a list such as `[{"weather":{"city":"Paris"}}]`, `[]` for no call, or `None` for invalid output.
@@ -20,7 +30,7 @@ The offline test should print `Ready`. Implement `single_turn()` and `multi_turn
 
 > Use the available tools to carry out each user request in the simulated filesystem. Ask for clarification if needed. Answer briefly (one short sentence) after each turn.
 
-Use `environment.MODEL`, native tool calling, temperature 0, and reasoning disabled. Allow **15 model responses per multi-turn task per variant**, including final replies. Keep future turns and reference answers hidden from the model.
+Keep future turns and reference answers hidden from the model.
 
 ## Targets and submission
 
