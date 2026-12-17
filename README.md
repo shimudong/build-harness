@@ -1,6 +1,6 @@
 # Build an LLM Agent Harness
 
-**48-hour assessment.** Build a Python agent that uses OpenRouter tools to complete [BFCL v4](https://gorilla.cs.berkeley.edu/leaderboard) tasks in a simulated filesystem. Test whether one change improves accuracy or reduces API requests.
+This is a short, introductory assessment of LLM API use and tool calling. You have **48 hours** to build a Python agent that uses OpenRouter to complete [BFCL v4](https://gorilla.cs.berkeley.edu/leaderboard) tasks in a simulated filesystem. Test whether one change improves accuracy or reduces API requests.
 
 ## Quick start
 
@@ -21,6 +21,8 @@ Use the same [OpenRouter](https://openrouter.ai/) settings for both variants:
 - Limit: 15 model responses per multi-turn task per variant, including final replies
 
 Plan for **about 250 API requests** for all 15 single-turn questions and both multi-turn runs. The maximum is 315 before retries. Allow extra requests for debugging.
+
+**Running low on free requests?** Test offline first. If your quota is too low to finish, save your progress and contact the assessment team. [OpenRouter’s rate limits](https://openrouter.ai/docs/api/reference/limits) apply even if you create additional accounts or API keys.
 
 ## Tasks
 
